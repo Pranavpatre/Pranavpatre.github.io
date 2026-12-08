@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pranav Patre</title>
+<meta name="claude:search" content="A one-page personal portfolio for a growth marketer who also writes software. It opens on a deep blue band with a before-and-after chart of campaign results, then shows five software projects with small diagrams, a work history and contact links. Similar to a personal landing page or online resume.">
+<meta name="description" content="Pranav Patre: growth marketer with an engineering background. Referral and lifecycle growth at Scale AI (Outlier), product growth at Refyne, and AI tools he builds himself.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Schibsted+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but read by interviewers: calm, exact, a little proud of the numbers
+   IDEA a growth review deck page: every claim shown as a measured before and after
+   PICTURE full-width dumbbell rows of real results on the resume's blue, plus a small working diagram in each project card
+   COLOUR white ground, resume blue #1B4F7A as the field, coral accent for "after", night navy
+   TYPE Schibsted Grotesk display + Lato text (the resume face)
+   LAYOUT blue band: name and intro across the top, results chart beneath; then projects grid, timeline, contact */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1722);--ink:light-dark(#132233,#e6edf4);--mute:light-dark(#566577,#9fb0c1);--line:light-dark(#dbe3ea,#223446);--panel:light-dark(#f2f6f9,#122231);--blue:light-dark(#1B4F7A,#0f2f4b);--acc:light-dark(#d9542b,#ff8a5b);--hot:#ff8a5b}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lato,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:"Schibsted Grotesk",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;background:var(--blue);color:#fff;border-bottom:1px solid rgba(255,255,255,.14)}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 22px;padding:12px max(5vw,16px)}
+nav b{font-family:"Schibsted Grotesk",sans-serif;font-size:18px;margin-right:auto}
+nav a{text-decoration:none;font-size:15px;opacity:.85;padding:8px 0}
+nav a:hover,nav a:focus-visible{opacity:1;text-decoration:underline}
+.hero{background:var(--blue);color:#fff}
+.top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.hero h1{font-size:clamp(44px,7vw,84px)}
+.hero .kick{font-family:"Schibsted Grotesk",sans-serif;font-size:clamp(22px,2.6vw,30px);margin-top:14px;color:#cfe2f2;line-height:1.2}
+.hero .intro{color:#e4eef7;max-width:62ch}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:6px;background:#fff;color:#16324d;font-weight:700;text-decoration:none}
+.btn.ghost{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.55)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+.chart{margin-top:clamp(32px,4vw,52px);border-top:1px solid rgba(255,255,255,.22);padding-top:22px}
+.chart .head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:baseline;margin-bottom:12px}
+.chart .head h2{font-size:clamp(22px,2.4vw,28px)}
+.key{display:flex;gap:18px;font-size:14px;color:#cfe2f2}
+.key i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 9.5em;gap:8px 20px;align-items:center;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.row .lab{font-size:15px;line-height:1.3}
+.row .lab small{display:block;color:#a9c6de;font-size:13px}
+.trk{position:relative;height:22px}
+.trk::before{content:"";position:absolute;left:0;right:0;top:10px;height:2px;background:rgba(255,255,255,.16)}
+.trk .bar{position:absolute;top:8px;height:6px;border-radius:3px;background:linear-gradient(90deg,rgba(255,255,255,.55),var(--hot));transform-origin:left;animation:grow .9s ease-out both}
+.trk .d{position:absolute;top:3px;width:16px;height:16px;margin-left:-8px;border-radius:50%;border:3px solid var(--blue)}
+.d.a{background:#cfe2f2}.d.b{background:var(--hot)}
+.val{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right;font-size:15px}
+.val b{color:#fff;font-size:19px}
+.val span{color:#a9c6de}
+@keyframes grow{from{transform:scaleX(0)}}
+@media(prefers-reduced-motion:reduce){.trk .bar{animation:none}html{scroll-behavior:auto}}
+.sechead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:12px 56px;align-items:end;margin-bottom:28px}
+.sechead p{color:var(--mute)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:22px;display:flex;flex-direction:column;gap:12px}
+.card.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px 40px}
+.card .meta{font-size:14px;color:var(--mute)}
+.card .why{border-left:3px solid var(--acc);padding-left:12px;font-size:16px}
+.card .links{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px 18px;font-weight:700;font-size:15px}
+.card .links a{color:var(--acc);padding:10px 0}
+.mini{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:14px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.flow span{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:6px 10px;white-space:nowrap}
+.flow em{font-style:normal;color:var(--acc);font-weight:700}
+.bench{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.bench .pips{display:flex;gap:6px}
+.pip{width:18px;height:18px;border-radius:50%;border:2px solid var(--acc)}
+.pip.on{background:var(--acc)}
+.cost{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute)}
+.frames{display:grid;grid-template-columns:1.1fr auto repeat(3,1fr);gap:10px;align-items:center}
+.fr{aspect-ratio:1;border-radius:6px;display:grid;place-items:center;font-weight:700;font-family:"Schibsted Grotesk",sans-serif;font-size:20px;color:#fff}
+.fr.base{background:var(--line);color:var(--mute);font-size:13px;text-align:center}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal i{aspect-ratio:1;border-radius:4px;background:var(--panel);border:1px solid var(--line)}
+.cal i.l{background:color-mix(in srgb,var(--acc) 35%,var(--panel))}
+.cal i.h{background:var(--acc)}
+.big{font-family:"Schibsted Grotesk",sans-serif;font-size:clamp(34px,4vw,48px);line-height:1;color:var(--acc)}
+.tl{display:grid;gap:0}
+.job{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr);gap:8px 40px;padding:24px 0;border-top:1px solid var(--line)}
+.job h3{font-size:24px}
+.job .when{color:var(--mute);font-size:15px;margin-top:6px}
+.job ul{margin:0;padding-left:20px;display:grid;gap:8px}
+.alt{background:var(--panel)}
+.edu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:8px}
+.contact{background:var(--blue);color:#fff}
+.contact .top{align-items:center}
+.contact p{color:#e4eef7}
+footer{font-size:14px;color:#a9c6de;margin-top:36px}
+@media(max-width:900px){.card.feat{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.top,.sechead,.grid,.job,.edu{grid-template-columns:minmax(0,1fr)}.row{grid-template-columns:minmax(0,1fr) auto}.row .trk{grid-column:1/-1;grid-row:2}}
+@media(max-width:600px){nav a{font-size:14px}nav .wrap{gap:2px 16px}.frames{grid-template-columns:repeat(3,1fr)}.frames .base,.frames .arr{display:none}}
+</style>
+</head>
+<body>
+<nav aria-label="Sections"><div class="wrap"><b>Pranav Patre</b><a href="#projects">Projects</a><a href="#work">Work</a><a href="#contact">Contact</a><a href="https://www.linkedin.com/in/pranav-patre/">LinkedIn</a></div></nav>
+
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div>
+        <h1>Pranav Patre</h1>
+        <p class="kick">Growth marketer who builds his own AI tools</p>
+      </div>
+      <div>
+        <p class="intro">I have spent 7.5 years in growth and consulting roles. At Scale AI (Outlier) I ran referral and lifecycle growth, and wrote the AI tools that automated our performance marketing across 6 ad channels. Before that I led product growth at Refyne and built a corporate partnerships business at Swiggy. I studied engineering at NIT Warangal and strategy at ISB, so I can usually prototype the thing I am pitching.</p>
+        <div class="btns"><a class="btn" href="#projects">See projects</a><a class="btn ghost" href="https://www.linkedin.com/in/pranav-patre/">LinkedIn</a><a class="btn ghost" href="https://github.com/Pranavpatre">GitHub</a></div>
+      </div>
+    </div>
+    <section class="chart" aria-labelledby="ch">
+      <div class="head"><h2 id="ch">Before and after, from campaigns I ran</h2><div class="key"><span><i style="background:#cfe2f2"></i>Before</span><span><i style="background:var(--hot)"></i>After</span></div></div>
+      <div id="rows"></div>
+    </section>
+  </div>
+</header>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <div class="sechead"><h2>Things I built</h2><p>Side projects and work tools, all on GitHub. Most of them came from a problem I had at work or at home. Each one taught me something I now use when I scope growth experiments with engineers.</p></div>
+    <div class="grid">
+      <article class="card feat">
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <h3>Steerable harness</h3>
+          <p class="meta">Python · LangGraph and deepagents · Claude Sonnet and Haiku</p>
+          <p>An agent harness you can watch and correct while it runs. The agent writes down its assumptions before it touches any tool, checks in when it hits a gap in the data, and shows the token cost of every step. When the budget runs low it moves to a cheaper model instead of failing.</p>
+          <p class="why">Why it matters for growth: an analysis agent that silently assumes a missing month is a wrong dashboard. This makes the agent ask first, and makes its cost visible.</p>
+          <div class="links"><a href="https://github.com/Pranavpatre/steerable-harness">Code and benchmarks</a></div>
+        </div>
+        <div class="mini" aria-label="Benchmark result">
+          <p style="margin-bottom:12px"><b>Right first time, out of 3 runs</b><br><span class="cost">Task where the problem only shows up mid-run. Claude Sonnet 5.5, Nov 2026.</span></p>
+          <div class="bench" id="bench"></div>
+          <p class="cost" style="margin-top:12px">On a task where the ambiguity is clear up front, steer mode cut cost per task from $0.239 to $0.093. A plain agent told to ask first did about as well there.</p>
+        </div>
+      </article>
+
+      <article class="card">
+        <h3>Figma ad modifier</h3>
+        <p class="meta">Figma plugin · JavaScript · Claude API · built at Outlier</p>
+        <div class="mini frames" aria-label="One base frame becomes three variants">
+          <div class="fr base">Base ad</div><div class="arr" style="color:var(--acc);font-weight:700">→</div>
+          <div class="fr" style="background:#1B4F7A">A</div><div class="fr" style="background:#2f7a8c">B</div><div class="fr" style="background:var(--acc)">C</div>
+        </div>
+        <p>Pick a base ad frame and type the audience, such as "nurses in the Philippines". The plugin classifies the audience, writes three copy angles with Claude, clones the frame three times and applies that audience's colours and illustration.</p>
+        <p class="why">Turns one designer request into three test-ready LinkedIn creatives without leaving Figma.</p>
+        <div class="links"><a href="https://github.com/Pranavpatre/figma-ad-modifier">Code</a></div>
+      </article>
+
+      <article class="card">
+        <h3>PrediCare</h3>
+        <p class="meta">FastAPI · PostgreSQL + PostGIS · React · Gemini · Cloud Run</p>
+        <div class="mini" style="display:flex;gap:16px;align-items:center"><span class="big" id="fac">52,339</span><span>Indian health facilities in the data, each scored against its district peers</span></div>
+        <p>A forecasting dashboard for primary health centres. It predicts medicine, test and bed shortages about two weeks ahead and tells district officers what to order and where to move doctors. Field workers log data in an offline-first app, and an assistant answers questions in 10 Indian languages.</p>
+        <p class="why">Demand forecasting with seasonal and weather inputs, the same shape of problem as planning spend and supply in a marketplace.</p>
+        <div class="links"><a href="https://github.com/Pranavpatre/PrediCare">Code</a><a href="https://predicare-dashboard.web.app">Live dashboard</a></div>
+      </article>
+
+      <article class="card">
+        <h3>AI Buzz</h3>
+        <p class="meta">React + TypeScript · Supabase edge functions · Claude Haiku · Vercel</p>
+        <div class="mini flow" aria-label="Pipeline"><span>40+ feeds</span><em>→</em><span>140+ keyword filter</span><em>→</em><span>Claude summary</span><em>→</em><span>Swipe feed</span></div>
+        <p>A daily AI briefing app. It pulls news and podcasts from 40+ sources, drops duplicates, and turns each item into a full-screen card with 3 to 5 bullet points and a link to the original.</p>
+        <p class="why">A content pipeline I can point at any topic, which is how I would run a newsletter or SEO engine at low cost.</p>
+        <div class="links"><a href="https://github.com/Pranavpatre/ai-buzz">Code</a></div>
+      </article>
+
+      <article class="card">
+        <h3>Bitewise</h3>
+        <p class="meta">SwiftUI iOS app · FastAPI · Gmail API · Claude</p>
+        <div class="mini" style="display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:14px;align-items:center"><div class="cal" id="cal" aria-hidden="true"></div><p>Each Swiggy order email becomes calories on a calendar day. Grocery orders are filtered out.</p></div>
+        <p>An iOS app that reads your Swiggy order emails, works out the dishes, and looks up calories with web search, using Claude as a fallback. It marks which numbers are verified and which are estimates.</p>
+        <p class="why">A consumer app built on data people already have in their inbox, with no manual logging.</p>
+        <div class="links"><a href="https://github.com/Pranavpatre/Delivery-Food-Summarizer">Code</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band alt" id="work">
+  <div class="wrap">
+    <div class="sechead"><h2>Where I have worked</h2><p>Referrals, lifecycle, paid and partnerships, mostly in fintech and AI. Results first, then how.</p></div>
+    <div class="tl" id="jobs"></div>
+    <div class="edu">
+      <div class="job" style="grid-template-columns:1fr"><div><h3>ISB</h3><p class="when">PGP, Strategy and Marketing · 2021 to 2022</p></div></div>
+      <div class="job" style="grid-template-columns:1fr"><div><h3>NIT Warangal</h3><p class="when">B.Tech, Electrical and Electronics Engineering · 2014 to 2018</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="top">
+      <div><h2>Hiring for growth?</h2><p style="margin-top:12px">I am looking for a senior growth role in Bangalore, ideally in AI or consumer. Happy to walk through any of these projects or campaigns.</p></div>
+      <div class="btns" style="justify-content:flex-start"><a class="btn" href="mailto:pranavpatre96@gmail.com">pranavpatre96@gmail.com</a><a class="btn ghost" href="https://www.linkedin.com/in/pranav-patre/">LinkedIn</a><a class="btn ghost" href="https://github.com/Pranavpatre">GitHub</a></div>
+    </div>
+    <footer>Numbers are from my own work. Ad spend at Scale AI was co-owned with my manager.</footer>
+  </div>
+</section>
+
+<script>
+{
+const R=[
+ {l:"India share of global activations",w:"Scale AI (Outlier)",a:10,b:35,lo:0,hi:40,fa:"~10%",fb:"~35%"},
+ {l:"Referral activations, year on year",w:"Scale AI (Outlier)",a:1,b:3.6,lo:0,hi:4,fa:"1x",fb:"3.6x"},
+ {l:"Referral sign-ups after drips and milestone rewards",w:"Scale AI (Outlier)",a:1,b:4,lo:0,hi:4.4,fa:"1x",fb:"4x"},
+ {l:"UGC posts a month, within 2 months",w:"Scale AI (Outlier)",a:1,b:10,lo:0,hi:11,fa:"1x",fb:"10x"},
+ {l:"Meta click-through rate",w:"Scale AI (Outlier)",a:1,b:1.68,lo:0,hi:2,fa:"1x",fb:"+68%"},
+ {l:"30-day conversion",w:"Refyne",a:15,b:20.5,lo:0,hi:25,fa:"15%",fb:"20.5%"}
+];
+const pc=(v,r)=>((v-r.lo)/(r.hi-r.lo)*100).toFixed(1);
+document.getElementById('rows').innerHTML=R.map(r=>`<div class="row"><div class="lab">${r.l}<small>${r.w}</small></div><div class="trk"><div class="bar" style="left:${pc(r.a,r)}%;width:${(pc(r.b,r)-pc(r.a,r)).toFixed(1)}%"></div><i class="d a" style="left:${pc(r.a,r)}%"></i><i class="d b" style="left:${pc(r.b,r)}%"></i></div><div class="val"><span>${r.fa} → </span><b>${r.fb}</b></div></div>`).join('');
+
+const B=[["Plain agent",0,"$0.061"],["Told to ask first",0,"$0.072"],["Steer mode",3,"$0.060"],["Quick mode",3,"$0.055"]];
+document.getElementById('bench').innerHTML=B.map(([n,k,c])=>`<span>${n}</span><span class="pips">${[0,1,2].map(i=>`<i class="pip${i<k?' on':''}"></i>`).join('')}</span><span class="cost">${c}</span>`).join('');
+
+let s=7,cal='';
+for(let i=0;i<28;i++){s=s*16807%2147483647;const r=s%10;cal+=`<i class="${r>6?'h':r>2?'l':''}"></i>`}
+document.getElementById('cal').innerHTML=cal;
+
+const J=[
+ {c:"Scale AI (Outlier)",t:"Growth Marketing Manager",d:"Jul 2025 to Present",p:[
+  "Grew referrals to about 20% of global activations, up 3.6x year on year at 60% lower CPA.",
+  "Took India from about 10% to about 35% of global activations through offline drives, and hit the full global target at a lower CPA. Signed Scale's first India partnerships, which brought in 22% of India hours.",
+  "Saved 80 hours a week, about 2 FTEs, by automating performance marketing across 6 ad channels with AI tools I built.",
+  "Co-owned about $1M a month in ad spend with my manager. Better targeting and auto-rotation of tired ads cut CPA by 18% and lifted Meta CTR by 68%."]},
+ {c:"Refyne",t:"Senior Growth Manager",d:"Feb 2024 to Jul 2025",p:[
+  "Led a 7-person product growth team that owned app sign-ups and disbursals, reporting to leadership every quarter.",
+  "Lifted 30-day conversion from 15% to 20.5% with a rebuilt onboarding flow and drip campaigns.",
+  "Raised disbursals 25% month on month by targeting segments from k-means clustering on bureau and demographic data.",
+  "Milestone referral campaigns grew sign-ups 6x in tier 3 and tier 4 cities."]},
+ {c:"Swiggy",t:"Strategy and Growth Manager, Strategic Partnerships",d:"Jun 2022 to Dec 2023",p:[
+  "Built the Corporate Partnerships business unit from zero.",
+  "Moments by Swiggy made Rs 7 Cr in 3 months and beat its target by 7%.",
+  "Drove Rs 12 Cr across 4 product lines at 6x ROAS, using email, LinkedIn, Google, WhatsApp and YouTube."]},
+ {c:"Deloitte Consulting USI",t:"Business Analyst, Operations Transformation",d:"Aug 2018 to Apr 2021",p:[
+  "Worked on $660 mn of US market projects, coordinating 5 teams across India and the US.",
+  "Helped win a $60 mn project within 6 months, against a 2-year average."]}
+];
+document.getElementById('jobs').innerHTML=J.map(j=>`<div class="job"><div><h3>${j.c}</h3><p class="when">${j.t}<br>${j.d}</p></div><ul>${j.p.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+}
+</script>
+</body>
+</html>
